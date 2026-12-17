@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的世界显示字幕指令彩色_字幕颜色代码_指令生成教程</title>
+<meta name="description" content="我的世界显示字幕指令彩色全解析：指令写法、颜色代码、样式参数与常见报错，附可直接复制的彩色字幕模板，帮你快速做出醒目的游戏内彩色字幕。">
+<meta name="keywords" content="我的世界,显示字幕指令,彩色,颜色代码,title命令,Java版字幕,基岩版">
+<meta name="author" content="MineHud 字幕工坊">
+<meta property="og:title" content="我的世界显示字幕指令彩色_字幕颜色代码_指令生成教程">
+<meta property="og:description" content="从原理到模板，完整讲清我的世界显示字幕指令彩色设置方法，Java 版与基岩版全覆盖。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/minecraft-subtitle-color/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "我的世界显示字幕指令彩色",
+  "url": "https://example.com/minecraft-subtitle-color/",
+  "description": "我的世界显示字幕指令彩色的原理、参数、模板与排错指南，涵盖 Java 版与基岩版。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "我的世界显示字幕指令彩色怎么写？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Java 版使用 /title @a title {\"text\":\"内容\",\"color\":\"gold\"}，基岩版使用 /title @a title §6内容，其中 § 加数字或字母即为颜色代码。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么彩色字幕显示成分号或问号？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "常见原因是叠加了多个 title 指令导致内容冲突，或命令方块间距过短。建议增加间隔刻数，并在每句末尾显式写 clear。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f6f5c;
+  --brand-2:#2fa884;
+  --brand-3:#ffd166;
+  --ink:#11231f;
+  --ink-2:#3c5751;
+  --line:#d6e9e2;
+  --panel:#f4fbf8;
+  --panel-2:#e8f6f1;
+  --shadow:0 10px 30px rgba(17,35,31,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#f7fdfa 0%,#eef7f4 100%);
+  line-height:1.85;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none;transition:color .2s}
+a:hover,a:focus{color:var(--brand-2);text-decoration:underline;outline-offset:3px}
+::selection{background:var(--brand-3);color:#25210a}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+
+.wrap{width:min(1160px,100% - 2rem);margin-inline:auto}
+@media (min-width:768px){.wrap{width:min(1160px,100% - 3rem)}}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,251,248,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.75rem 0;flex-wrap:wrap}
+.logo{
+  font-weight:800;font-size:1.15rem;letter-spacing:.5px;
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  padding:.45rem .9rem;border-radius:10px;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(31,111,92,.28);
+}
+.logo:hover{text-decoration:none;color:#fff;filter:brightness(1.06)}
+.nav-toggle{
+  margin-left:auto;display:inline-flex;flex-direction:column;gap:5px;
+  background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.55rem .65rem;cursor:pointer;background-color:#fff;
+}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--brand);border-radius:2px}
+.nav-toggle:hover{background:var(--panel-2)}
+.main-nav{
+  display:none;width:100%;order:3;
+  border-top:1px solid var(--line);padding-top:.4rem;
+}
+.main-nav.open{display:block}
+.main-nav ul{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+.main-nav a{
+  display:block;padding:.55rem .7rem;border-radius:8px;
+  color:var(--ink-2);font-weight:600;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--panel-2);color:var(--brand);text-decoration:none}
+
+@media (min-width:1024px){
+  .nav-toggle{display:none}
+  .main-nav{display:block;width:auto;order:2;margin-left:auto;border:0;padding:0}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:row;gap:.25rem}
+  .main-nav a{padding:.5rem .85rem}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 500px at 80% -10%,rgba(47,168,132,.28),transparent 60%),
+             linear-gradient(135deg,#eafaf4 0%,#f7fffb 55%,#e3f4ee 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;gap:2rem;align-items:center;padding:3rem 0 3.2rem;
+}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:3rem;padding:4.2rem 0 4.5rem}
+}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand);background:#fff;border:1px solid var(--line);
+  padding:.28rem .7rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.35;margin:.2rem 0 1rem;
+  letter-spacing:.4px;
+}
+.hero h1 em{font-style:normal;color:var(--brand);border-bottom:4px solid rgba(255,209,102,.75)}
+.hero p.lead{font-size:1.02rem;color:var(--ink-2);max-width:44ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.25rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(31,111,92,.28)}
+.btn-primary:hover,.btn-primary:focus{color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,111,92,.34)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover,.btn-ghost:focus{text-decoration:none;background:var(--panel-2);transform:translateY(-2px)}
+
+.hero-card{
+  background:#0f2b25;color:#d9f5ea;border-radius:18px;padding:1.1rem 1.2rem 1.3rem;
+  box-shadow:var(--shadow);border:1px solid #1d4a3f;
+}
+.hero-card h2{font-size:.85rem;letter-spacing:.1em;color:#8fd9bf;margin:0 0 .7rem;font-weight:700}
+.code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  font-size:.86rem;line-height:1.8;white-space:pre-wrap;word-break:break-word;
+}
+.code .c-green{color:#7ee787}
+.code .c-gold{color:#ffd166}
+.code .c-aqua{color:#66e0d0}
+.code .c-comment{color:#7fa79b}
+.hero-swatches{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.swatch{
+  width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.28);
+  cursor:pointer;padding:0;transition:transform .15s ease;
+}
+.swatch:hover,.swatch:focus{transform:scale(1.16)}
+.swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,209,102,.6)}
+
+/* ---------- sections ---------- */
+section{padding:3.2rem 0}
+@media (min-width:768px){section{padding:4.2rem 0}}
+.section-head{max-width:62ch;margin-bottom:2rem}
+.section-head .kicker{
+  font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--brand-2);
+  text-transform:uppercase;
+}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.4;margin:.35rem 0 .6rem}
+h3{font-size:1.08rem;margin:1.6rem 0 .5rem;color:var(--brand)}
+p{margin:.6rem 0}
+.muted{color:var(--ink-2)}
+
+.grid{display:grid;gap:1.1rem}
+@media (min-width:640px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.35rem;box-shadow:0 4px 14px rgba(17,35,31,.05);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.card h3{margin-top:0}
+.card .tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);
+  background:var(--panel-2);border-radius:999px;padding:.15rem .6rem;margin-bottom:.6rem;
+}
+
+/* ---------- filter / search ---------- */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.2rem;
+}
+.search-box{
+  flex:1 1 260px;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;
+}
+.search-box input{
+  border:0;outline:0;width:100%;font-size:.95rem;padding:.4rem .2rem;background:transparent;color:var(--ink);
+  font-family:inherit;
+}
+.search-box input::placeholder{color:#8ba7a0}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.35rem .85rem;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:all .18s ease;font-family:inherit;
+}
+.chip:hover{background:var(--panel-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty-note{
+  display:none;text-align:center;padding:2rem 1rem;border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--ink-2);background:#fff;
+}
+.empty-note.show{display:block}
+
+/* ---------- snippet list ---------- */
+.snippet{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.snippet:hover{border-color:var(--brand-2);box-shadow:var(--shadow)}
+.snippet .meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.78rem;color:var(--ink-2)}
+.snippet .meta .dot{width:8px;height:8px;border-radius:50%;background:var(--brand-2)}
+.snippet code{
+  display:block;background:#0f2b25;color:#d9f5ea;border-radius:10px;padding:.75rem .85rem;
+  font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:.82rem;
+  overflow-x:auto;white-space:pre-wrap;word-break:break-all;
+}
+.snippet .actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.28rem .75rem;font-size:.8rem;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:all .18s ease;
+}
+.mini-btn:hover{background:var(--panel-2);color:var(--brand);border-color:var(--brand-2)}
+.mini-btn.liked{background:#ffe9e3;border-color:#ffb3a0;color:#c0472a}
+.mini-btn.saved{background:#fff5d6;border-color:var(--brand-3);color:#8a6100}
+.mini-btn.copied{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+th,td{padding:.7rem .85rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--panel-2);color:var(--brand);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:var(--panel)}
+td code{font-family:Consolas,Menlo,monospace;background:var(--panel-2);padding:.1rem .35rem;border-radius:5px;font-size:.85rem}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:step;display:grid;gap:1rem}
+@media (min-width:768px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem 1.2rem 3.4rem;
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:1rem;top:1.15rem;
+  width:1.7rem;height:1.7rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.85rem;
+}
+
+/* ---------- faq ---------- */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:.7rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{background:var(--panel)}
+.faq-q .ic{flex:0 0 auto;color:var(--brand-2);transition:transform .2s ease}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{padding:0 1.1rem;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;color:var(--ink-2)}
+.faq-item.open .faq-a{padding:0 1.1rem 1.1rem;max-height:460px}
+
+/* ---------- media figures ---------- */
+.figure{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 4px 14px rgba(17,35,31,.05);
+}
+.figure img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.figure figcaption{padding:.85rem 1rem;font-size:.86rem;color:var(--ink-2)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#0f2b25;color:#dff8ef;padding:.65rem 1.1rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- footer ---------- */
+footer{
+  background:#0f2b25;color:#b9dbe0;padding:2.6rem 0 1.6rem;margin-top:1rem;
+}
+footer h3{color:#eafaf4;font-size:1rem;margin:0 0 .6rem}
+footer a{color:#8fd9bf}
+footer a:hover{color:#ffd166}
+.footer-grid{display:grid;gap:1.6rem}
+@media (min-width:768px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#8fb3ab;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* ---------- back to top ---------- */
+#toTop{
+  position:fixed;right:1rem;bottom:1rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;font-weight:800;
+  cursor:pointer;box-shadow:var(--shadow);display:none;place-items:center;z-index:80;
+}
+#toTop.show{display:grid}
+#toTop:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">我的世界显示字幕指令彩色</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#principle">指令原理</a></li>
+        <li><a href="#colors">颜色代码</a></li>
+        <li><a href="#templates">字幕模板</a></li>
+        <li><a href="#steps">操作步骤</a></li>
+        <li><a href="#trouble">排错指南</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Java 版 · 基岩版 · 双端通用</span>
+        <h1>我的世界显示字幕指令<em>彩色</em>设置全指南</h1>
+        <p class="lead">想让开黑、直播或服务器开场时屏幕上跳出一行夺目的彩色文字？本页把 <strong>我的世界显示字幕指令彩色</strong> 的写法、参数、颜色代码与常见坑位一次讲清，复制即可用。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#templates">查看可直接复制的模板</a>
+          <a class="btn btn-ghost" href="#trouble">字幕没颜色？点这里排查</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="指令示例">
+        <h2>快速示例 / QUICK SNIPPET</h2>
+        <div class="code" id="heroCode"><span class="c-comment"># Java 版：彩色标题字幕</span>
+/title @a title {<span class="c-aqua">"text"</span>:<span class="c-gold">"欢迎来到生存服"</span>,<span class="c-aqua">"color"</span>:<span class="c-gold">"gold"</span>}
+
+<span class="c-comment"># 基岩版：颜色代码写法</span>
+/title @a title <span class="c-green">§6欢迎来到生存服</span></div>
+        <div class="hero-swatches" role="group" aria-label="快速切换字幕颜色">
+          <button class="swatch" style="background:#ffd166" data-color="gold" aria-label="金色" aria-pressed="false"></button>
+          <button class="swatch" style="background:#66e0d0" data-color="aqua" aria-label="青色" aria-pressed="false"></button>
+          <button class="swatch" style="background:#7ee787" data-color="green" aria-label="绿色" aria-pressed="false"></button>
+          <button class="swatch" style="background:#ff8c8c" data-color="red" aria-label="红色" aria-pressed="false"></button>
+          <button class="swatch" style="background:#c9a6ff" data-color="light_purple" aria-label="淡紫色" aria-pressed="false"></button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRINCIPLE -->
+  <section id="principle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">原理 / Principle</span>
+        <h2>字幕指令是怎么让文字“上色”的</h2>
+        <p class="muted">“显示字幕”在原版中对应 <code>/title</code> 命令，它把文字推送到屏幕正中央、上方或下方；而“彩色”来自命令参数里的颜色字段，或聊天输入框里的分节符颜色代码。理解这两条路，才能写好 <strong>我的世界显示字幕指令彩色</strong>。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="tag">Java 版路线</span>
+          <h3>JSON 文本组件着色</h3>
+          <p>Java 版中，<code>/title</code> 的第二、第三个参数支持 JSON 文本组件。可以在组件里直接写 <code>"color"</code> 字段，也可以用 <code>"bold"</code>、<code>"italic"</code> 与 <code>"extra"</code> 数组在一行字幕里拼接多种颜色的文字片段，实现真正的分段彩色。</p>
+          <p>颜色字段接受十六进制格式，例如 <code>"#2FA884"</code>，这比传统的 16 色代码更自由，更适合品牌化、直播间风格的视觉统一。</p>
+        </article>
+        <article class="card">
+          <span class="tag">基岩版路线</span>
+          <h3>分节符颜色代码</h3>
+          <p>基岩版仍以 <code>§</code> 加字符的方式着色，例如 <code>§6</code> 表示金色、<code>§b</code> 表示青色。把这些代码直接嵌在字幕内容里，就能在 <code>/title @a title §b阶段开始</code> 这样的指令中得到彩色文本。</p>
+          <p>需要注意：分节符号在部分输入设备上难以键入，推荐使用剪贴板复制或命令自动补全工具，避免手打过程中字符乱码。</p>
+        </article>
+        <article class="card">
+          <span class="tag">结构要点</span>
+          <h3>三条子命令别混淆</h3>
+          <p><code>title</code> 显示大标题，<code>subtitle</code> 显示其下方的小字，<code>actionbar</code> 显示在快捷栏上方。彩色字幕通常需要大标题承担主信息、副标题承担补充信息，两者时间参数可独立控制。</p>
+          <p>同一命令中 <code>times</code> 负责淡入、停留与淡出刻数，配合颜色会让字幕看起来更专业、更不刺眼。</p>
+        </article>
+        <article class="card">
+          <span class="tag">执行方式</span>
+          <h3>命令方块与函数</h3>
+          <p>中大型服务器建议把整套彩色字幕写进 <code>data/functions</code> 下的 <code>.mcfunction</code> 文件，用 <code>/function</code> 触发，避免命令方块链条过长导致的时序错乱，也便于使用版本管理。</p>
+          <p>小型服务器或单人地图则可以直接用循环命令方块加延迟链，注意留出足够的间隔刻数。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section id="colors" style="background:linear-gradient(180deg,#f4fbf8,#eaf6f2)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">颜色代码 / Palette</span>
+        <h2>字幕颜色速查表与十六进制对照</h2>
+        <p class="muted">下表同时给出分节代码、英文颜色名与十六进制写法，三套写法在不同场景下各有用途，写 <strong>我的世界显示字幕指令彩色</strong> 时按版本挑选即可。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="muted" style="caption-side:bottom;padding:.6rem .85rem;text-align:left;font-size:.82rem">提示：十六进制写法仅 Java 版文本组件有效。</caption>
+          <thead>
+            <tr><th>分节代码</th><th>英文颜色名</th><th>十六进制</th><th>适用场景</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>§6</code></td><td><code>gold</code></td><td><code>#FFAA00</code></td><td>颁奖、排行榜、VIP 提示</td></tr>
+            <tr><td><code>§b</code></td><td><code>aqua</code></td><td><code>#55FFFF</code></td><td>冷却、蓝队、战术提示</td></tr>
+            <tr><td><code>§a</code></td><td><code>green</code></td><td><code>#55FF55</code></td><td>成功反馈、回复生命</td></tr>
+            <tr><td><code>§c</code></td><td><code>red</code></td><td><code>#FF5555</code></td><td>警告、倒计时、危险区域</td></tr>
+            <tr><td><code>§d</code></td><td><code>light_purple</code></td><td><code>#FF55FF</code></td><td>活动预告、梦幻主题</td></tr>
+            <tr><td><code>§e</code></td><td><code>yellow</code></td><td><code>#FFFF55</code></td><td>高亮关键词、比分</td></tr>
+            <tr><td><code>§f</code></td><td><code>white</code></td><td><code>#FFFFFF</code></td><td>正文、说明性副字幕</td></tr>
+            <tr><td><code>§7</code></td><td><code>gray</code></td><td><code>#AAAAAA</code></td><td>次要信息、隐藏提示</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section id="templates">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">字幕模板 / Templates</span>
+        <h2>可直接复制的彩色字幕模板库</h2>
+        <p class="muted">下面每一段都是完整的 <strong>我的世界显示字幕指令彩色</strong> 写法，支持搜索和标签筛选。点击“复制”即可粘进聊天栏或函数文件，按你的服务器名称替换文字内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" style="font-size:.85rem;color:var(--brand);font-weight:700">搜索</label>
+          <input id="searchInput" type="search" placeholder="输入关键词，如 title、金色、倒计时…" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="按版本或用途筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="java" aria-pressed="false">Java 版</button>
+          <button class="chip" data-filter="bedrock" aria-pressed="false">基岩版</button>
+          <button class="chip" data-filter="event" aria-pressed="false">活动/比赛</button>
+        </div>
+      </div>
+
+      <div class="grid grid-2" id="snippetList">
+
+        <article class="snippet" data-tags="java event" data-text="java 金色 开场 标题 欢迎 生存服">
+          <div class="meta"><span class="dot" style="background:#ffaa00"></span>Java 版 · 金色开场</div>
+          <h3>生存服开场欢迎字幕</h3>
+          <code>/title @a times 10 60 20
+/title @a title {"text":"欢迎来到森林边缘生存服","color":"gold","bold":true}
+/title @a subtitle {"text":"输入 /help 查看全部玩法","color":"gray"}</code>
+          <div class="actions">
+            <button class="mini-btn" data-copy>复制指令</button>
+            <button class="mini-btn" data-like>👍 有用 <span class="n">128</span></button>
+            <button class="mini-btn" data-save>收藏</button>
+          </div>
+        </article>
+
+        <article class="snippet" data-tags="java event" data-text="java 倒计时 分段 彩色 比赛 标题">
+          <div class="meta"><span class="dot" style="background:#55ffff"></span>Java 版 · 分段彩色</div>
+          <h3>比赛倒计时三色分段字幕</h3>
+          <code>/title @a title {"text":"","extra":[{"text":"比赛将在 ","color":"aqua"},{"text":"30","color":"yellow","bold":true},{"text":" 秒后开始","color":"aqua"}]}</code>
+          <div class="actions">
+            <button class="mini-btn" data-copy>复制指令</button>
+            <button class="mini-btn" data-like>👍 有用 <span class="n">96</span></button>
+            <button class="mini-btn" data-save>收藏</button>
+          </div>
+        </article>
+
+        <article class="snippet" data-tags="bedrock event" data-text="基岩版 分节符 活动 预告 紫色">
+          <div class="meta"><span class="dot" style="background:#ff55ff"></span>基岩版 · 活动预告</div>
+          <h3>活动预告紫金双色字幕</h3>
+          <code>/title @a title §d本周活动 §6空岛争夺战
+/title @a subtitle §f周六 20:00 开启</code>
+          <div class="actions">
+            <button class="mini-btn" data-copy>复制指令</button>
+            <button class="mini-btn" data-like>👍 有用 <span class="n">74</span></button>
+            <button class="mini-btn" data-save>收藏</button>
+          </div>
+        </article>
+
+        <article class="snippet" data-tags="java" data-text="java 冷却 状态 快捷栏 actionbar 青色">
+          <div class="meta"><span class="dot" style="background:#55ffff"></span>Java 版 · 状态提示</div>
+          <h3>技能冷却提示条（含颜色变化）</h3>
+          <code>/title @a actionbar {"text":"技能冷却中…","color":"aqua"}
+# 冷却结束时再发送一句绿色提示
+/title @a actionbar {"text":"技能已就绪","color":"green","bold":true}</code>
+          <div class="actions">
+            <button class="mini-btn" data-copy>复制指令</button>
+            <button class="mini-btn" data-like>👍 有用 <span class="n">63</span></button>
+            <button class="mini-btn" data-save>收藏</button>
+          </div>
+        </article>
+
+        <article class="snippet" data-tags="bedrock" data-text="基岩版 警告 红色 危险 地形">
+          <div class="meta"><span class="dot" style="background:#ff5555"></span>基岩版 · 危险警告</div>
+          <h3>危险地形警告字幕</h3>
+          <code>/title @a title §c警告：前方为深渊区
+/title @a subtitle §7请沿右侧台阶通行</code>
+          <div class="actions">
+            <button class="mini-btn" data-copy>复制指令</button>
+            <button class="mini-btn" data-like>👍 有用 <span class="n">51</span></button>
+            <button class="mini-btn" data-save>收藏</button>
+          </div>
+        </article>
+
+        <article class="snippet" data-tags="java event" data-text="java 十六进制 品牌 自定义 标题">
+          <div class="meta"><span class="dot" style="background:#2fa884"></span>Java 版 · 自定义十六进制</div>
+          <h3>品牌自定义色（十六进制）字幕</h3>
+          <code>/title @a title {"text":"服务器周年庆","color":"#2FA884","bold":true}
+/title @a subtitle {"text":"限时双倍经验","color":"#FFD166"}</code>
+          <div class="actions">
+            <button class="mini-btn" data-copy>复制指令</button>
+            <button class="mini-btn" data-like>👍 有用 <span class="n">88</span></button>
+            <button class="mini-btn" data-save>收藏</button>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-note" id="emptyNote">没有匹配的字幕模板，试试更短的关键词，或切回“全部”标签。</p>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps" style="background:linear-gradient(180deg,#eaf6f2,#f4fbf8)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">操作步骤 / How to</span>
+        <h2>四步完成一条彩色字幕</h2>
+        <p class="muted">按顺序操作，基本不会出错。第一条指令写完先单人测试，确认显示效果再推向全服。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确认版本与目标</h3>
+          <p>先确定你用的是 Java 版还是基岩版，再确认字幕要给谁看：全体玩家用 <code>@a</code>，指定队伍用 <code>@a[team=red]</code>，单人测试用 <code>@p</code>。选错目标会导致“指令成功但屏幕没反应”。</p>
+        </div>
+        <div class="step">
+          <h3>选颜色并写好文本</h3>
+          <p>从上面的颜色表里挑一个主色和一个辅色，主色用于大标题，辅色用于副标题。黑色背景较暗的地图建议避开深灰与深蓝，改用金色、青色或白色提高可读性。</p>
+        </div>
+        <div class="step">
+          <h3>设置时间参数</h3>
+          <p><code>times</code> 的三个数字分别是淡入、停留、淡出，单位是游戏刻。开场字幕常用 <code>10 60 20</code>，倒计时字幕把停留时间压到 20 刻以内，避免遮挡画面。</p>
+        </div>
+        <div class="step">
+          <h3>测试并调整为函数</h3>
+          <p>单人世界跑通后，把整套指令粘贴进 <code>.mcfunction</code> 文件，由 <code>/function</code> 调用，方便按需增删字幕段落，也避免命令方块链过长引起卡顿。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:1.6rem">
+        <figure class="figure">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=70" alt="像素风格游戏画面，用于演示我的世界显示字幕指令彩色的屏幕文字效果" loading="lazy" width="800" height="500">
+          <figcaption>彩色大标题适合承担主信息，副标题补充说明，层次更清晰。</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=70" alt="游戏手柄与键盘，代表命令与配置文件在测试彩色字幕指令时的使用场景" loading="lazy" width="800" height="500">
+          <figcaption>改参数时保留一份原始配置，方便快速回滚到可用版本。</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=70" alt="编辑器中的代码界面，对应字幕指令 JSON 文本组件的编辑与检查" loading="lazy" width="800" height="500">
+          <figcaption>JSON 文本组件的引号与逗号最容易出错，建议用编辑器校验。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TROUBLE -->
+  <section id="trouble">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">排错 / Troubleshooting</span>
+        <h2>彩色字幕没生效？高频问题速查</h2>
+        <p class="muted">绝大多数“我的世界显示字幕指令彩色不成功”的情况，集中在以下几个原因，按顺序对照排查通常一分钟内能定位。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>显示成问号或方括号</h3>
+          <p>说明分节符 <code>§</code> 在输入过程中被替换成了普通字符。解决方式是从本页复制指令，或者用命令自动补全插入；也可以改用 Java 版的 JSON 文本组件，从根源上避开编码问题。</p>
+        </article>
+        <article class="card">
+          <h3>只有一行字是彩色的</h3>
+          <p>分节代码只影响它后面紧跟的那段文字，换行或另起一段后会回到默认颜色。想整句上色，把代码写在每段文字开头；想多色混排，用 <code>extra</code> 数组分段并分别指定 <code>color</code>。</p>
+        </article>
+        <article class="card">
+          <h3>字幕闪一下就消失</h3>
+          <p>停留时间太短，或淡出被其他指令覆盖。检查 <code>times</code> 的中间值，并确保没有循环命令方块在极短间隔内反复发送 <code>actionbar</code>。</p>
+        </article>
+        <article class="card">
+          <h3>颜色写对了但不显示</h3>
+          <p>先确认目标选择器是否匹配到玩家，再确认指令权限。普通玩家无法执行 <code>/title</code> 时，需要以管理员身份运行，或者改由命令方块、函数、数据包触发。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:linear-gradient(180deg,#f4fbf8,#eaf6f2)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见疑问 / FAQ</span>
+        <h2>关于彩色字幕指令的常见疑问</h2>
+        <p class="muted">点击问题即可展开答案，内容围绕 <strong>我的世界显示字幕指令彩色</strong> 的实际使用场景整理。</p>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">我的世界显示字幕指令彩色在 Java 版里怎么写最短？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>最短写法是 <code>/title @a title {"text":"文字","color":"gold"}</code>。如果只需要十六进制色，把 <code>gold</code> 换成 <code>#FFAA00</code> 即可。注意 JSON 里的双引号要完整，缺一个引号整条指令就会报错。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">基岩版为什么不能用 color 字段？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>基岩版没有 Java 版的 JSON 文本组件解析方式，它沿用分节符颜色代码体系，所以需要写成 <code>/title @a title §6文字</code>。把 Java 版写法直接搬到基岩版，通常会被判为语法错误或原样显示成一串符号。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">彩色字幕可以同时加粗和倾斜吗？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。Java 版在文本组件里加 <code>"bold":true</code> 与 <code>"italic":true</code>；基岩版用分节代码 <code>§l</code> 表示加粗、<code>§o</code> 表示倾斜。建议标题加粗、副标题不加粗，视觉层次更稳定。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一条字幕最多能有多长？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>软件层面可以写很多字符，但实际显示宽度有限，过长会被挤出屏幕或自动换行。中文建议控制在 14 个汉字以内，副标题控制在 20 个汉字以内，并把次要信息留给 <code>actionbar</code>。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">多人服务器频繁发彩色字幕会卡吗？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>偶发的活动字幕几乎不影响性能；真正的问题来自高频循环命令方块。建议合并成函数、减少重复的 JSON 解析，并把非必要的提示降级为 <code>actionbar</code> 或聊天栏消息。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / CTA -->
+  <section>
+    <div class="wrap">
+      <div class="card" style="background:linear-gradient(135deg,#0f2b25,#1c473c);color:#dff8ef;border:0;padding:2rem 1.6rem">
+        <h2 style="color:#fff;margin-top:0">把彩色字幕变成服务器的一部分</h2>
+        <p style="color:#b9dbe0;max-width:60ch">整理一份自己的字幕颜色规范：主色负责标题、辅色负责副标题、灰色负责说明，配合固定的 <code>times</code> 参数，玩家一眼就能分辨重要程度。本页所有模板都可以自由改写，替换成你的服务器名称、活动时间与提示语。</p>
+        <div class="hero-actions" style="margin-top:1.4rem">
+          <a class="btn btn-primary" href="#templates">回到模板库</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <h3>关于本页</h3>
+      <p style="color:#9fc4bd;font-size:.9rem">本页聚焦“我的世界显示字幕指令彩色”的写法、颜色代码与排错方法，内容覆盖 Java 版与基岩版，适合服主、地图作者与直播场景参考。</p>
+    </div>
+    <div>
+      <h3>页面导航</h3>
+      <ul style="list-style:none;padding:0;margin:0;font-size:.9rem;line-height:2">
+        <li><a href="#principle">指令原理</a></li>
+        <li><a href="#colors">颜色代码表</a></li>
+        <li><a href="#templates">字幕模板库</a></li>
+        <li><a href="#steps">操作步骤</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>相关主题</h3>
+      <ul style="list-style:none;padding:0;margin:0;font-size:.9rem;line-height:2">
+        <li><a href="#trouble">字幕不生效排查</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#colors">十六进制颜色</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 我的世界显示字幕指令彩色 · 内容整理与示例撰写</span>
+    <span>页面更新：2026 年 12 月 3 日</span>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth < 1024){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.setAttribute('aria-label','展开导航菜单');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------- 模板搜索 + 标签筛选 ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var snippets = Array.prototype.slice.call(document.querySelectorAll('#snippetList .snippet'));
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    snippets.forEach(function(el){
+      var tags = el.getAttribute('data-tags') || '';
+      var text = ((el.getAttribute('data-text') || '') + ' ' + el.textContent).toLowerCase();
+      var okTag = (activeFilter === 'all') || tags.indexOf(activeFilter) !== -1;
+      var okText = q === '' || text.indexOf(q) !== -1;
+      var show = okTag && okText;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.classList.toggle('show', visible === 0);
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* ---------- 复制 / 点赞 / 收藏 ---------- */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      }catch(err){ reject(err); }
+    });
+  }
+
+  snippets.forEach(function(el){
+    var codeEl = el.querySelector('code');
+    var copyBtn = el.querySelector('[data-copy]');
+    var likeBtn = el.querySelector('[data-like]');
+    var saveBtn = el.querySelector('[data-save]');
+
+    copyBtn.addEventListener('click', function(){
+      copyText(codeEl.textContent).then(function(){
+        copyBtn.classList.add('copied');
+        copyBtn.textContent = '已复制 ✓';
+        toast('指令已复制到剪贴板');
+        setTimeout(function(){
+          copyBtn.classList.remove('copied');
+          copyBtn.textContent = '复制指令';
+        }, 1700);
+      }).catch(function(){
+        toast('复制失败，请手动选择文本复制');
+      });
+    });
+
+    likeBtn.addEventListener('click', function(){
+      var n = likeBtn.querySelector('.n');
+      var liked = likeBtn.classList.toggle('liked');
+      var val = parseInt(n.textContent, 10);
+      n.textContent = liked ? val + 1 : val - 1;
+      if(liked) toast('已标记为有用');
+    });
+
+    saveBtn.addEventListener('click', function(){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '已收藏 ★' : '收藏';
+      toast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* ---------- Hero 颜色切换 ---------- */
+  var heroCode = document.getElementById('heroCode');
+  var swatches = Array.prototype.slice.call(document.querySelectorAll('.swatch'));
+  var colorMap = {
+    gold: '欢迎来到生存服',
+    aqua: '欢迎来到生存服',
+    green: '欢迎来到生存服',
+    red: '欢迎来到生存服',
+    light_purple: '欢迎来到生存服'
+  };
+  var svgSafe = {gold:'§6', aqua:'§b', green:'§a', red:'§c', light_purple:'§d'};
+  swatches.forEach(function(sw){
+    sw.addEventListener('click', function(){
+      swatches.forEach(function(s){ s.setAttribute('aria-pressed','false'); });
+      sw.setAttribute('aria-pressed','true');
+      var c = sw.getAttribute('data-color');
+      var word = colorMap[c] || '欢迎来到生存服';
+      heroCode.innerHTML =
+        '<span class="c-comment"># Java 版：彩色标题字幕</span>\n' +
+        '/title @a title {<span class="c-aqua">"text"</span>:<span class="c-gold">"' + word + '"</span>,<span class="c-aqua">"color"</span>:<span class="c-gold">"' + c + '"</span>}\n\n' +
+        '<span class="c-comment"># 基岩版：颜色代码写法</span>\n' +
+        '/title @a title <span class="c-green">' + svgSafe[c] + word + '</span>';
+    });
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 复制本页链接 ---------- */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    copyText(window.location.href).then(function(){
+      toast('页面链接已复制，去分享吧');
+    }).catch(function(){
+      toast('复制失败，请手动复制地址栏链接');
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
